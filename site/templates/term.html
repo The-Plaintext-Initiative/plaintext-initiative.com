@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ term.title }} · The Plaintext Initiative{% endblock %}
+{% block description %}{{ term.summary }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "DefinedTerm", "name": term.title, "description": term.summary,
+  "url": canonical, "inDefinedTermSet": {"@type": "DefinedTermSet", "name": "The Plaintext Initiative", "url": meta.site_url}
+}|tojson }}</script>
+{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/terms/">Terms</a></p>
+    <h1><span class="num">{{ term.number }}.</span>{{ term.title }}</h1>
+  </div>
+</section>
+<article class="wrap narrow term-body">
+  {{ term.html|replace('/references/#ref-', '#ref-')|safe }}
+
+  {% if term.refs %}
+  <aside class="term-refs">
+    <h2>Sources cited in this entry</h2>
+    <ul>
+      {% for r in term.refs %}<li id="ref-{{ r.n }}"><span class="n">[{{ r.n }}]</span> {{ r.text }} <a href="{{ r.url }}" rel="noopener">{{ r.url|replace('https://', '') }}</a></li>{% endfor %}
+    </ul>
+  </aside>
+  {% endif %}
+
+  <div class="cite-box">
+    <h2>Cite this entry</h2>
+    <p>The Plaintext Initiative. “{{ term.title }}.” <em>{{ meta.title }}</em>, version {{ meta.version }}, {{ meta.date }}. {{ canonical }}</p>
+  </div>
+
+  <p class="suggest">Think this entry is wrong or incomplete?
+    <a href="{{ repo_url }}/issues/new?template=correction.yml&title={{ ('Correction: ' ~ term.title)|urlencode }}">Suggest a correction</a>.</p>
+
+  <nav class="pager" aria-label="Other terms">
+    {% if prev_t %}<a class="prev" href="/terms/{{ prev_t.slug }}/"><span>Previous</span>{{ prev_t.title }}</a>{% else %}<span></span>{% endif %}
+    {% if next_t %}<a class="next" href="/terms/{{ next_t.slug }}/"><span>Next</span>{{ next_t.title }}</a>{% endif %}
+  </nav>
+</article>
+{% endblock %}

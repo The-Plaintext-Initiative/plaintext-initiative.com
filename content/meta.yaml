@@ -1,0 +1,37 @@
+title: "Defining PQC Once and For All"
+kicker: "THE PLAINTEXT INITIATIVE"
+subtitle: "Defining the language of post-quantum cryptography. The words everyone is using. The definitions almost no one agrees on."
+version: "4.0"
+date: "December 2026"
+website: "plaintext-initiative.com"
+contact: "hello@plaintext-initiative.com"
+tagline: "Sovereign · Transparent · Agile · Compliant"
+hex: "70 6C 61 69 6E 74 65 78 74"
+authors:
+  - name: "Samuel Tseitkin"
+    org: "ExeQuantum"
+    # Contributor Guidelines, section 3: employer and any commercial interest in PQC, published with the credit
+    disclosure: "Co-founder and CEO of ExeQuantum, which sells post-quantum cryptography products, including cryptographic discovery and CBOM tooling."
+  - name: "Brad McInnis"
+    org: "cyberzero"
+    disclosure: "Founder of cyberzero inc. (Ottawa, Canada), which sells post-quantum cryptography readiness and cryptographic evaluation services and Quantanaut, a cryptographic inventory and quantum-readiness platform."
+peer_reviewers: >-
+  John Scott (4Quays), Blair Canavan (Thales), Ankit Gupta, Bill Turner (CBOM Profiles
+  Working Group, PKI Consortium), Tomas Gustavsson (Keyfactor), Mike Agrenius Kushner (Keyfactor),
+  Kevin Stewart (F5), Steve Monti (SafeCipher), Sander Dorigo (Sentyron), Dick Brooks (Business Cyber
+  Guardian), Muria Roberts (QTM-X Quantum Advisory, QSECDEF Australia), Amy Cowan (Tech Excel),
+  Carlisle Adams (University of Ottawa), Bill Newhouse (NIST), Raymond K. Zhao (CSIRO), VLADIMIR
+  SOUKHAREV, Ph.D. (InfoSec Global, a Keyfactor company)
+v4_contributors: >-
+  Santosh Pandit, Stephen Chey (Southern Quantum), Michael Osborne (IBM Research Zurich),
+  Francois Botes (Fortris Advisory) and Bill Turner (Secure AI Zone), through the PKI Consortium
+  CBOM Profiles mailing list.
+# Site settings
+site_url: "https://plaintext-initiative.com"
+github_repo: "plaintext-initiative/plaintext-initiative.com"   # <org>/<repo> on GitHub
+pdf_file: "plaintext-initiative-v4.0.pdf"                      # in static/downloads/
+previous_versions:                                             # superseded editions stay available (Guidelines, section 8)
+  - version: "3.0"
+    date: "October 2026"
+    pdf_file: "plaintext-initiative-v3.0.pdf"
+    

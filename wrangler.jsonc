@@ -1,0 +1,17 @@
+// Cloudflare Workers static-assets deployment for plaintext-initiative.com
+{
+  "name": "plaintext-initiative",
+  "compatibility_date": "2026-12-01",
+  // Runs before every `wrangler deploy` (including Workers Builds on each push to main)
+  "build": {
+    "command": "pip install -r requirements.txt && python3 scripts/build_site.py"
+  },
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [
+    { "pattern": "plaintext-initiative.com", "custom_domain": true }
+  ]
+}

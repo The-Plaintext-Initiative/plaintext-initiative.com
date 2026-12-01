@@ -1,0 +1,7 @@
+# Short links to the current PDF edition (update when a new version is released)
+/pdf      /downloads/plaintext-initiative-v4.0.pdf  302
+/latest   /downloads/plaintext-initiative-v4.0.pdf  302
+/v4       /downloads/plaintext-initiative-v4.0.pdf  301
+/wiki     /terms/  301
+/wiki/*   /terms/:splat  301
+/favicon.ico  /assets/favicon.svg  301

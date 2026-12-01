@@ -1,0 +1,3 @@
+# PDF edition (local only; also needs the TeX Gyre fonts, e.g. apt install fonts-texgyre)
+-r requirements.txt
+weasyprint==70.0

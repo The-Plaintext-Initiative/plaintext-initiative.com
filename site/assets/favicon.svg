@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1a1440"/>
+  <path d="M15 14h-5v36h5" fill="none" stroke="#14a07c" stroke-width="4"/>
+  <path d="M49 14h5v36h-5" fill="none" stroke="#6b5ce7" stroke-width="4"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#ffffff">pt</text>
+</svg>

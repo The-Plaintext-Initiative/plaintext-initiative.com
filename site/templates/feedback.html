@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Feedback Archive · The Plaintext Initiative{% endblock %}
+{% block description %}Every substantive piece of feedback on The Plaintext Initiative, with the editorial response.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/contribute/">Contribute</a></p>
+    <h1>Feedback Archive</h1>
+    <p class="lede">{{ feedback_fm.intro }}</p>
+  </div>
+</section>
+<article class="wrap narrow prose feedback">
+  {{ feedback_html|safe }}
+  <p class="muted">{{ feedback_fm.note }}</p>
+</article>
+{% endblock %}

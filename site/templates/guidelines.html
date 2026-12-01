@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Contributor Guidelines · The Plaintext Initiative{% endblock %}
+{% block description %}The rules every contribution to The Plaintext Initiative follows, including the authors’ own: no promotion, disclosure of interests, primary sources, jurisdiction neutrality and a public feedback archive.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/contribute/">Contribute</a></p>
+    <h1>Contributor Guidelines</h1>
+  </div>
+</section>
+<article class="wrap narrow prose guidelines">
+  {{ guidelines_html|safe }}
+</article>
+{% endblock %}

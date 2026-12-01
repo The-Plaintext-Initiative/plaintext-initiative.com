@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Contribute · The Plaintext Initiative{% endblock %}
+{% block description %}How to suggest a correction or a new term for The Plaintext Initiative, and how contributions are reviewed.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / Contribute</p>
+    <h1>Contribute</h1>
+    <p class="lede">The lexicon is better for every practitioner who challenges it. Every version so far has been shaped by public peer review.</p>
+  </div>
+</section>
+<section class="wrap narrow">
+  <div class="contrib-grid">
+    <a class="contrib-card" href="{{ repo_url }}/issues/new?template=correction.yml">
+      <span class="cc-kicker">Suggest a correction</span>
+      <span class="cc-title">Something in an entry is wrong, unclear or out of date</span>
+      <span class="cc-go">Open an issue →</span>
+    </a>
+    <a class="contrib-card" href="{{ repo_url }}/issues/new?template=new-term.yml">
+      <span class="cc-kicker">Propose a term</span>
+      <span class="cc-title">A term the field uses loosely that deserves a precise definition</span>
+      <span class="cc-go">Open an issue →</span>
+    </a>
+    <a class="contrib-card" href="{{ repo_url }}/issues/new?template=reference.yml">
+      <span class="cc-kicker">Add a reference</span>
+      <span class="cc-title">Guidance from a jurisdiction or standards body we don’t yet cite</span>
+      <span class="cc-go">Open an issue →</span>
+    </a>
+  </div>
+  <p class="muted">No GitHub account? Email <a href="mailto:{{ meta.contact }}">{{ meta.contact }}</a>. Comfortable with Git? Each term is a Markdown file in <a href="{{ repo_url }}/tree/main/content/terms">content/terms</a>, and pull requests are welcome.</p>
+
+  <h2 class="section-title">How contributions are reviewed</h2>
+  <ol class="steps">
+    <li><strong>Proposed.</strong> Anyone can propose a new term, a revision or a correction. Explain what the current definition gets wrong and cite the evidence.</li>
+    <li><strong>Reviewed.</strong> The authors review every contribution, and the peer reviewer group reviews substantive ones. Changing a published definition needs the agreement of both authors and at least two peer reviewers. Nobody can change one alone, including the authors.</li>
+    <li><strong>Answered in public.</strong> Substantive feedback and the reasoning for accepting or declining it go in the <a href="/feedback/">feedback archive</a>, under your name unless you ask to be anonymous. Where the authors disagree, the definition stays unchanged and the disagreement is published.</li>
+    <li><strong>Released.</strong> Accepted changes go into the next numbered version. Superseded wording stays available from the <a href="/changelog/">changelog</a>.</li>
+  </ol>
+  <p>Contributors are credited as peer reviewers, or as co-authors if they write a full entry that is accepted, and only with their consent. Contributions are licensed under CC BY 4.0.</p>
+
+  <h2 class="section-title">The guidelines in brief</h2>
+  <ul class="principles">
+    <li><strong>Collaborative, not competitive.</strong> Critique language, never entities.</li>
+    <li><strong>No promotion.</strong> Could a reader tell which company wrote an entry? Could a vendor with a different architecture satisfy it?</li>
+    <li><strong>Disclosure.</strong> Contributors disclose their employer and any commercial interest in PQC, and do not act as final reviewer on entries close to their employer’s products.</li>
+    <li><strong>Authoritative, not opinionated.</strong> Material claims trace to a primary source; opinions are labelled “Editorial position:”.</li>
+    <li><strong>Jurisdiction-neutral.</strong> No single country’s framework is the default.</li>
+    <li><strong>No commercial case studies.</strong> Use labelled hypotheticals or public sources.</li>
+  </ul>
+  <p class="cta-line">Read the full <a href="/guidelines/">Contributor Guidelines</a>. If any entry breaks them, flag it, cite the guideline, and we will address it.</p>
+</section>
+{% endblock %}

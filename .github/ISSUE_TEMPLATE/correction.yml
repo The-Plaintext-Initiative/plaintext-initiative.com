@@ -1,0 +1,54 @@
+name: Suggest a correction
+description: Something in an entry is wrong, unclear or out of date.
+labels: ["correction"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Which entry?
+      placeholder: e.g. Cryptographic Validation
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: What does it say now?
+      description: Quote the sentence or describe the part you mean.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: What should it say?
+      description: Suggested wording is very welcome but not required.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Authoritative sources that support the change (standards, regulator guidance, papers). Name the jurisdiction where relevant.
+  - type: input
+    id: disclosure
+    attributes:
+      label: Disclosure
+      description: Your employer and any commercial interest in PQC (Contributor Guidelines, section 3). This is published alongside any credit.
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      description: Substantive feedback and our response are published in the feedback archive (Contributor Guidelines, section 9).
+      options:
+        - Publish my feedback under my name, and credit me if it is accepted
+        - Publish my feedback as "Anonymous contributor"
+    validations:
+      required: true
+  - type: checkboxes
+    id: guidelines
+    attributes:
+      label: Guidelines
+      options:
+        - label: I have read the Contributor Guidelines and agree that my contribution is licensed under CC BY 4.0.
+          required: true

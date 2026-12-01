@@ -1,0 +1,56 @@
+name: Propose a term
+description: A term the field uses loosely that deserves a precise definition.
+labels: ["new term"]
+body:
+  - type: input
+    id: term
+    attributes:
+      label: Term
+    validations:
+      required: true
+  - type: textarea
+    id: misconceptions
+    attributes:
+      label: Common misconceptions
+      description: How is the term misused, stretched or oversimplified today?
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: What it is
+      description: A precise, practical definition that could survive technical scrutiny.
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What goes wrong when the term is misunderstood?
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Authoritative definitions or guidance, from any jurisdiction.
+  - type: input
+    id: disclosure
+    attributes:
+      label: Disclosure
+      description: Your employer and any commercial interest in PQC (Contributor Guidelines, section 3). This is published alongside any credit.
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      description: Substantive feedback and our response are published in the feedback archive (Contributor Guidelines, section 9).
+      options:
+        - Publish my feedback under my name, and credit me if it is accepted
+        - Publish my feedback as "Anonymous contributor"
+    validations:
+      required: true
+  - type: checkboxes
+    id: guidelines
+    attributes:
+      label: Guidelines
+      options:
+        - label: I have read the Contributor Guidelines and agree that my contribution is licensed under CC BY 4.0.
+          required: true

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}The Plaintext Initiative{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ meta.subtitle }}{% endblock %}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/style.css">
+  <meta property="og:site_name" content="The Plaintext Initiative">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ self.description() }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#1a1440">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="The Plaintext Initiative home">
+        <span class="brand-mark">[pt]</span><span class="brand-name">THE PLAINTEXT INITIATIVE</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="/terms/" {% if path.startswith('/terms/') %}aria-current="page"{% endif %}>Terms</a>
+        <a href="/terms-to-retire/" {% if path == '/terms-to-retire/' %}aria-current="page"{% endif %}>Terms to retire</a>
+        <a href="/references/" {% if path == '/references/' %}aria-current="page"{% endif %}>References</a>
+        <a href="/contribute/" {% if path in ('/contribute/', '/guidelines/', '/feedback/') %}aria-current="page"{% endif %}>Contribute</a>
+        <a class="nav-pdf" href="{{ pdf_url }}">PDF v{{ meta.version }}</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block main %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div>
+        <div class="logo logo-sm"><span class="lb">[</span> plaintext <span class="rb">]</span></div>
+        <p class="tagline">{{ meta.tagline }}</p>
+      </div>
+      <div class="footer-meta">
+        <p>Version {{ meta.version }} · {{ meta.date }} · <a href="/changelog/">What changed</a></p>
+        <p>By {% for a in meta.authors %}{{ a.name }} ({{ a.org }}){% if not loop.last %} and {% endif %}{% endfor %}.</p>
+        <p><a href="/guidelines/">Contributor guidelines</a> · <a href="/feedback/">Feedback archive</a> · <a href="{{ repo_url }}">GitHub</a></p>
+        <p><a href="mailto:{{ meta.contact }}">{{ meta.contact }}</a> · Licensed <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p>
+      </div>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

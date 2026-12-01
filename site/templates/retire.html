@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Terms to Retire · The Plaintext Initiative{% endblock %}
+{% block description %}Post-quantum terms that obscure the technical claim or imply assurance that cannot be demonstrated, and what to say instead.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / <a href="/terms/">Terms</a></p>
+    <h1>Appendix: Terms to Retire</h1>
+    <p class="lede">{{ retire_fm.intro }}</p>
+  </div>
+</section>
+<section class="wrap narrow">
+  {% for r in retire %}
+  <div class="card" id="{{ r.slug }}">
+    <h2>{{ r.title_html|safe }}</h2>
+    {{ r.html|safe }}
+  </div>
+  {% endfor %}
+  <p class="muted">{{ retire_fm.outro }}</p>
+</section>
+{% endblock %}

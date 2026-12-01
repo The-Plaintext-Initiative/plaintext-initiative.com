@@ -1,0 +1,53 @@
+name: Add a reference
+description: Guidance from a jurisdiction or standards body that the lexicon doesn't yet cite.
+labels: ["reference"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Title, publisher and date
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Link
+    validations:
+      required: true
+  - type: input
+    id: jurisdiction
+    attributes:
+      label: Jurisdiction
+      placeholder: e.g. Germany, Singapore, international standard
+    validations:
+      required: true
+  - type: textarea
+    id: entries
+    attributes:
+      label: Which entries should cite it, and what does it add?
+    validations:
+      required: true
+  - type: input
+    id: disclosure
+    attributes:
+      label: Disclosure
+      description: Your employer and any commercial interest in PQC (Contributor Guidelines, section 3). This is published alongside any credit.
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: Credit
+      description: Substantive feedback and our response are published in the feedback archive (Contributor Guidelines, section 9).
+      options:
+        - Publish my feedback under my name, and credit me if it is accepted
+        - Publish my feedback as "Anonymous contributor"
+    validations:
+      required: true
+  - type: checkboxes
+    id: guidelines
+    attributes:
+      label: Guidelines
+      options:
+        - label: I have read the Contributor Guidelines and agree that my contribution is licensed under CC BY 4.0.
+          required: true

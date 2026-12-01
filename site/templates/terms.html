@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Terms · The Plaintext Initiative{% endblock %}
+{% block description %}{{ terms|length }} commonly misunderstood post-quantum cryptography terms, defined precisely and peer reviewed.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / Terms</p>
+    <h1>Terms</h1>
+    <p class="lede">Each entry answers three questions: the common misconceptions, what the term actually means, and why it matters.</p>
+    <label class="filter">
+      <span class="visually-hidden">Filter terms</span>
+      <input id="filter" type="search" placeholder="Filter terms…" autocomplete="off">
+    </label>
+  </div>
+</section>
+<section class="wrap narrow">
+  <ol class="term-index" id="term-index">
+    {% for t in terms %}
+    <li data-text="{{ (t.title ~ ' ' ~ t.summary)|lower }}">
+      <a href="/terms/{{ t.slug }}/">
+        <span class="ti-title">{{ t.title }}</span>
+        <span class="ti-summary">{{ t.summary }}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <p id="no-match" class="muted" hidden>No terms match that filter.</p>
+  <div class="panel panel-retire">
+    <h2 class="panel-title">Appendix: Terms to retire</h2>
+    <p>{% for r in retire %}<a href="/terms-to-retire/#{{ r.slug }}">{{ r.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/assets/filter.js" defer></script>{% endblock %}

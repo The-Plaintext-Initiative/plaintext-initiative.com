@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}References · The Plaintext Initiative{% endblock %}
+{% block description %}Sources cited by The Plaintext Initiative, grouped by jurisdiction.{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / References</p>
+    <h1>References</h1>
+    <p class="lede">Grouped by jurisdiction, so every reader can find the guidance that applies to them.</p>
+  </div>
+</section>
+<section class="wrap narrow refs">
+  {% for g in ref_groups %}
+  <h2 class="refgroup">{{ g.name }}</h2>
+  <ol class="reflist">
+    {% for r in g["items"] %}
+    <li id="ref-{{ r.n }}"><span class="n">[{{ r.n }}]</span><span>{{ r.text }} <a href="{{ r.url }}" rel="noopener">{{ r.url|replace('https://', '') }}</a></span></li>
+    {% endfor %}
+  </ol>
+  {% endfor %}
+</section>
+{% endblock %}

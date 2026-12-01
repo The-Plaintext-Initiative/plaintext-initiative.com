@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The Plaintext Initiative — {{ meta.title }} — v{{ meta.version }}</title>
+<style>
+:root {
+  --navy: #1a1440; --ink: #2a2540; --purple: #6b5ce7; --green: #0f6e56;
+  --lav: #c9c5e8; --panel: #f8f7fc; --rule: #e3e0f5; --grey: #8b8897; --yellow: #f2e86d;
+}
+@page {
+  size: A4;
+  margin: 19mm 18mm 18mm 18mm;
+  @bottom-center { content: "The Plaintext Initiative  ·  {{ meta.title }}  ·  Version {{ meta.version }}  ·  {{ meta.date }}";
+                   color: #a2a0ac; font: 7pt "TeX Gyre Heros"; }
+  @bottom-right { content: counter(page); color: var(--navy); font: bold 8pt "TeX Gyre Heros"; }
+}
+@page cover {
+  margin: 0; padding: 0; background: var(--navy);
+  @bottom-center { content: none; } @bottom-right { content: none; }
+}
+html { font-family: "TeX Gyre Heros", "Liberation Sans", sans-serif; font-size: 9.4pt; color: var(--ink); line-height: 1.5; }
+body { margin: 0; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
+a { color: var(--purple); text-decoration: none; }
+strong { color: var(--navy); }
+
+/* ---------- running header band (fixed = repeats on every page; sits off-page on the zero-margin cover) ---------- */
+.band { position: fixed; top: -19mm; left: -18mm; width: 210mm; height: 9.6mm; background: var(--navy);
+        border-bottom: 1.3pt solid var(--purple); }
+.band .l { position: absolute; left: 18mm; top: 3.3mm; color: #fff; font: bold 7.5pt "TeX Gyre Heros"; letter-spacing: 0.4pt; }
+.band .r { position: absolute; right: 18mm; top: 2.9mm; color: var(--lav); font: 9pt "TeX Gyre Cursor"; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; position: relative; width: 210mm; height: 297mm; color: #fff; break-after: page; }
+.cover .inner { position: absolute; top: 36mm; left: 24mm; right: 24mm; }
+.cover .kicker { font-size: 8pt; letter-spacing: 0.3pt; color: #fff; margin-bottom: 7mm; }
+.cover h1 { font-size: 27pt; line-height: 1.12; margin: 0 0 6mm; color: #fff; }
+.cover .sub { color: var(--lav); font-size: 10.5pt; line-height: 1.5; margin-bottom: 2.5mm; max-width: 165mm; }
+.cover .ver { color: var(--lav); font-size: 7.5pt; margin-bottom: 9mm; }
+.cover .authors-label { color: #7c779e; font-size: 6.5pt; letter-spacing: 0.4pt; margin-bottom: 2mm; }
+.cover .author { border-left: 2pt solid var(--purple); padding-left: 2.2mm; margin-bottom: 1.6mm; font-size: 9pt; }
+.cover .author:nth-child(odd) { border-left-color: var(--green); }
+.cover .author b { color: #fff; } .cover .author span { color: var(--lav); margin-left: 1.5mm; }
+.cover .mark { position: absolute; top: 190mm; left: 0; right: 0; text-align: center; }
+.cover .hex { font: 10pt "TeX Gyre Cursor"; color: #7c779e; letter-spacing: 1.2pt; padding-bottom: 2.2mm;
+              border-bottom: 0.6pt solid #4a4470; display: inline-block; width: 72mm; }
+.logo { font-family: "DejaVu Sans"; font-weight: 300; color: #fff; }
+.logo .lb { color: var(--green); } .logo .rb { color: var(--purple); }
+.cover .logo { font-size: 26pt; margin-top: 1mm; }
+.cover .tag { position: absolute; bottom: 22mm; left: 0; right: 0; text-align: center; color: var(--yellow); font-size: 6.5pt; }
+.cover .web { position: absolute; bottom: 15mm; left: 0; right: 0; text-align: center; color: #7c779e; font-size: 7pt; }
+.review-banner { margin-top: 10mm; background: var(--yellow); color: var(--navy); padding: 3mm 4mm; font-size: 8.5pt; border-radius: 1.5mm; }
+
+/* ---------- section headings ---------- */
+h1.section { font-size: 19pt; color: var(--navy); margin: 0 0 9mm; line-height: 1.2; break-after: avoid; }
+h1.section::after { content: ""; display: block; width: 13mm; height: 1.6pt; background: var(--purple); margin-top: 3.2mm; }
+.new-page { break-before: page; }
+
+/* ---------- meta box & about ---------- */
+.metabox { background: var(--panel); border-left: 2.4pt solid var(--purple); padding: 4.5mm 5mm 3mm; margin: 2mm 0 10mm; font-size: 8.6pt; }
+.metabox p { margin-bottom: 3pt; }
+.lead strong { font-size: 10.5pt; }
+.about ul { list-style: none; padding-left: 0; }
+.about li { position: relative; padding-left: 4.5mm; margin-bottom: 3pt; }
+.about li::before { content: ""; position: absolute; left: 0.5mm; top: 1.3mm; width: 1.4pt; height: 2.6mm; background: var(--purple); }
+
+/* ---------- toc ---------- */
+.toc a { display: block; color: var(--ink); border-bottom: 0.5pt solid #d8d7dc;
+         padding: 1.8mm 0; font-size: 8.8pt; }
+.toc a::after { content: target-counter(attr(href url), page); float: right; font-family: "TeX Gyre Cursor"; color: var(--purple); }
+
+/* ---------- terms ---------- */
+.term { margin-bottom: 7mm; }
+.term h2 { font-size: 12.5pt; color: var(--navy); margin: 0 0 3.5mm; padding-bottom: 2mm; border-bottom: 0.5pt solid #d8d7dc; break-after: avoid; }
+.term h2 .num { font-family: "TeX Gyre Cursor"; color: var(--purple); font-weight: bold; margin-right: 2.2mm; font-size: 13pt; }
+.term .badge { display: inline-block; font-size: 6.5pt; font-weight: bold; color: var(--navy); background: var(--yellow); padding: 0.4mm 1.6mm; border-radius: 1mm; margin-left: 2mm; vertical-align: 2pt; }
+.cite { color: var(--purple); }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4.5mm; font-size: 7.9pt; line-height: 1.4; break-inside: auto; }
+thead { display: table-header-group; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 1.6mm 2mm; font-weight: bold; }
+td { padding: 1.6mm 2mm; border-bottom: 0.5pt solid var(--rule); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: var(--panel); }
+td:first-child { color: var(--navy); font-weight: bold; width: 27%; }
+
+/* ---------- retire ---------- */
+.retire-intro { margin-bottom: 6mm; }
+.card { background: var(--panel); border-left: 2.4pt solid var(--purple); padding: 3.5mm 4.5mm 2mm; margin-bottom: 4.5mm; break-inside: avoid; font-size: 8.8pt; }
+.card h3 { font-size: 10pt; color: var(--navy); margin: 0 0 2mm; }
+.card p { margin-bottom: 3pt; }
+.card .prefer { color: var(--green); }
+.card .position { color: var(--purple); }
+
+/* ---------- changelog ---------- */
+.changes td:first-child { width: 24%; } .changes td:last-child { width: 24%; color: var(--grey); }
+
+/* ---------- references ---------- */
+.refgroup h3 { font-size: 9pt; color: var(--navy); text-transform: uppercase; letter-spacing: 0.5pt; margin: 5mm 0 2mm; break-after: avoid; }
+.ref { display: flex; font-size: 8pt; line-height: 1.45; margin-bottom: 2.2mm; break-inside: avoid; }
+.ref .n { font-family: "TeX Gyre Cursor"; color: var(--purple); width: 10mm; flex: none; }
+.ref .url { word-break: break-all; }
+.endcard { background: var(--navy); border-radius: 2mm; text-align: center; padding: 7mm 8mm 6mm; margin-top: 9mm; color: var(--lav); font-size: 8pt; break-inside: avoid; }
+.endcard .logo { font-size: 18pt; display: block; margin-bottom: 2.5mm; }
+
+/* ---------- review mode ---------- */
+.v4new { background: #fff6bf; box-decoration-break: clone; }
+div.v4new { padding: 1mm 1.5mm; border-left: 2pt solid #e0c400; margin-bottom: 4mm; }
+</style>
+</head>
+<body>
+<div class="band"><span class="l">THE PLAINTEXT INITIATIVE</span><span class="r">[pt]</span></div>
+
+<!-- Cover -->
+<section class="cover">
+  <div class="inner">
+    <div class="kicker">{{ meta.kicker }}</div>
+    <h1>Defining PQC<br>Once and For All</h1>
+    <div class="sub">{{ meta.subtitle }}</div>
+    <div class="ver">Version: {{ meta.version }} | Date: {{ meta.date }}</div>
+    <div class="authors-label">AUTHORS</div>
+    <div>{% for a in meta.authors %}<div class="author"><b>{{ a.name }}</b><span>({{ a.org }})</span></div>{% endfor %}</div>
+    {% if review %}<div class="review-banner"><b>REVIEW DRAFT for co-authors.</b> Text that is new in v{{ meta.version }} is highlighted. Entries marked “Restructured” were rewritten throughout. The public edition has no highlighting.</div>{% endif %}
+  </div>
+  <div class="mark">
+    <div class="hex">{{ meta.hex }}</div>
+    <div class="logo"><span class="lb">[</span> plaintext <span class="rb">]</span></div>
+  </div>
+  <div class="tag">{{ meta.tagline }}</div>
+  <div class="web">{{ meta.website }}</div>
+</section>
+
+<!-- Meta + About -->
+<section>
+  <div class="metabox">
+    <p><strong>Version:</strong> {{ meta.version }} | Date: {{ meta.date }}</p>
+    <p><strong>Authors:</strong> {% for a in meta.authors %}{{ a.name }} ({{ a.org }}){% if not loop.last %}, {% endif %}{% endfor %}</p>
+    <p>{% if review %}<span class="v4new">{% endif %}<strong>Disclosures:</strong> {% for a in meta.authors %}{{ a.name }}: {{ a.disclosure }}{% if not loop.last %} {% endif %}{% endfor %}{% if review %}</span>{% endif %}</p>
+    <p><strong>Peer reviewers:</strong> {{ meta.peer_reviewers }}</p>
+    <p>{% if review %}<span class="v4new">{% endif %}<strong>Feedback incorporated in v{{ meta.version }}:</strong> {{ meta.v4_contributors }}{% if review %}</span>{% endif %}</p>
+  </div>
+  <h1 class="section">About The Plaintext Initiative</h1>
+  <div class="about lead">{{ about_html }}</div>
+</section>
+
+<!-- TOC -->
+<section class="new-page">
+  <h1 class="section">Table of Contents</h1>
+  <div class="toc">{% for t in toc %}<a href="#{{ t.anchor }}">{{ t.title }}</a>{% endfor %}</div>
+</section>
+
+<!-- Terms -->
+<section class="new-page">
+  <h1 class="section">Terms</h1>
+  {% for t in terms %}
+  <div class="term" id="term-{{ t.slug }}">
+    <h2><span class="num">{{ t.number }}.</span>{{ t.title }}{% if review and t.v4 == 'rewritten' %}<span class="badge">Restructured in v{{ meta.version }}</span>{% elif review and t.v4 == 'updated' %}<span class="badge">Updated in v{{ meta.version }}</span>{% endif %}</h2>
+    {{ t.html }}
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Appendix -->
+<section class="new-page" id="retire">
+  <h1 class="section">Appendix: Terms to Retire</h1>
+  <p class="retire-intro">{{ retire_fm.intro }}</p>
+  {% for r in retire %}
+  <div class="card">
+    <h3>{{ r.title_html }}</h3>
+    {{ r.html | replace('<strong>Prefer:</strong>', '<strong class="prefer">Prefer:</strong>') | replace('<strong>Plaintext Initiative position:</strong>', '<strong class="position">Plaintext Initiative position:</strong>') }}
+  </div>
+  {% endfor %}
+  <p>{{ retire_fm.outro }}</p>
+</section>
+
+<!-- Changelog -->
+<section class="new-page changes" id="changes">
+  <h1 class="section">What Changed in Version {{ meta.version }}</h1>
+  {{ changelog_html }}
+</section>
+
+<!-- References -->
+<section class="new-page" id="references">
+  <h1 class="section">References</h1>
+  {% for g in ref_groups %}
+  <div class="refgroup">
+    <h3>{{ g.name }}</h3>
+    {% for r in g["items"] %}
+    <div class="ref" id="ref-{{ r.n }}"><span class="n">[{{ r.n }}]</span><span>{% if review and r.new %}<span class="v4new">{% endif %}{{ r.text }}{% if review and r.new %}</span>{% endif %} <a class="url" href="{{ r.url }}">{{ r.url }}</a></span></div>
+    {% endfor %}
+  </div>
+  {% endfor %}
+  <div class="endcard">
+    <span class="logo"><span class="lb">[</span> plaintext <span class="rb">]</span></span>
+    The Plaintext Initiative v{{ meta.version }}. {{ meta.date }}. Authors: {% for a in meta.authors %}{{ a.name }} ({{ a.org }}){% if not loop.last %}, {% endif %}{% endfor %}.<br>
+    {{ meta.website }}  ·  {{ meta.contact }}  ·  Licensed CC BY 4.0
+  </div>
+</section>
+
+</body>
+</html>

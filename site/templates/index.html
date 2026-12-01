@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}The Plaintext Initiative · {{ meta.title }}{% endblock %}
+{% block main %}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <p class="kicker">THE PLAINTEXT INITIATIVE</p>
+    <h1>Defining PQC<br>Once and For All</h1>
+    <p class="hero-sub">{{ meta.subtitle }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/terms/">Read the {{ terms|length }} terms</a>
+      <a class="btn btn-ghost" href="{{ pdf_url }}">Download the PDF</a>
+    </div>
+    <p class="hero-ver">Version {{ meta.version }} · {{ meta.date }} · <a href="/changelog/">What changed</a></p>
+    <div class="hero-mark" aria-hidden="true">
+      <div class="hex">{{ meta.hex }}</div>
+      <div class="logo"><span class="lb">[</span> plaintext <span class="rb">]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap narrow about">
+  <h2 class="section-title">About The Plaintext Initiative</h2>
+  {{ about_html|safe }}
+</section>
+
+<section class="wrap narrow">
+  <h2 class="section-title">The terms</h2>
+  <ul class="chip-list">
+    {% for t in terms %}<li><a href="/terms/{{ t.slug }}/">{{ t.title }}</a></li>{% endfor %}
+  </ul>
+  <p class="muted">Plus the <a href="/terms-to-retire/">terms we recommend retiring</a>, such as “Q-Day” and “quantum-proof”.</p>
+</section>
+
+<section class="wrap narrow">
+  <div class="panel">
+    <h2 class="panel-title">Authors</h2>
+    {% for a in meta.authors %}<p><strong>{{ a.name }}</strong> ({{ a.org }}). <span class="muted">Disclosure: {{ a.disclosure }}</span></p>{% endfor %}
+    <h2 class="panel-title">Peer reviewers</h2>
+    <p>{{ meta.peer_reviewers }}</p>
+    <h2 class="panel-title">Feedback incorporated in v{{ meta.version }}</h2>
+    <p>{{ meta.v4_contributors }}</p>
+  </div>
+  <p class="cta-line">Spot something wrong, or a term that should be here? <a href="/contribute/">Here’s how to contribute.</a></p>
+</section>
+{% endblock %}

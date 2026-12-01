@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}What Changed in Version {{ meta.version }} · The Plaintext Initiative{% endblock %}
+{% block main %}
+<section class="pagehead">
+  <div class="wrap narrow">
+    <p class="crumbs"><a href="/">Home</a> / Changelog</p>
+    <h1>What Changed in Version {{ meta.version }}</h1>
+  </div>
+</section>
+<section class="wrap narrow">
+  {{ changelog_html|safe }}
+  <h2 class="section-title">Previous versions</h2>
+  <ul>
+    {% for v in meta.previous_versions %}<li><a href="/downloads/{{ v.pdf_file }}">Version {{ v.version }}</a> ({{ v.date }}, PDF)</li>{% endfor %}
+  </ul>
+  <p class="muted">Feedback behind each change is in the <a href="/feedback/">feedback archive</a>. The full history of every change is in the <a href="{{ repo_url }}/commits/main">GitHub repository</a>.</p>
+</section>
+{% endblock %}
